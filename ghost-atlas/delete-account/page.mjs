@@ -49,7 +49,7 @@ byId('recovery-form').addEventListener('submit', event => { event.preventDefault
   await api('/auth/v1/user', { password:byId('new-password').value }, recoveryToken, 'PUT');
   await api('/auth/v1/logout?scope=local', {}, recoveryToken).catch(() => {});
   recoveryToken = null; byId('new-password').value = ''; byId('recovery-form').hidden = true; byId('delete-form').hidden = false;
-  status.textContent = 'Password updated. Account deletion is not operational yet. No deletion was requested.';
+  status.textContent = deletionEnabled ? 'Password updated. Sign in above and type DELETE if you still want to delete your account.' : 'Password updated. Account deletion is not operational yet. No deletion was requested.';
 }); });
 
 byId('recover-button').addEventListener('click',()=>void run(async()=>{
