@@ -26,7 +26,8 @@ async function makePage(browser, onApi) {
   // Intercept every request, including popups. Nothing reaches the live site.
   await page.context().route('**/*', route => {
     const req = route.request(), { origin, pathname } = new URL(req.url());
-    if (origin === 'https://www.blacktidessoftware.com' && pathname.startsWith('/ghost-atlas/')) {
+    if (['https://www.blacktidessoftware.com', 'https://test-preview.vercel.app'].includes(origin)
+        && pathname.startsWith('/ghost-atlas/')) {
       let path = join(__dirname, '..', pathname);
       if (statSync(path, { throwIfNoEntry: false })?.isDirectory()) path = join(path, 'index.html');
       if (!existsSync(path)) return route.fulfill({ status: 404 });

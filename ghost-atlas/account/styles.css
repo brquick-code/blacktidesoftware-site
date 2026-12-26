@@ -44,6 +44,7 @@ button, .primary {
   text-decoration: none; line-height: 1.4;
 }
 button:disabled { opacity: .64; cursor: wait }
+form[inert] button { cursor: not-allowed }
 button:enabled:hover, a.primary:hover { background: #d4bfff }
 :focus-visible { outline: 3px solid #e0caff; outline-offset: 4px }
 a { color: #d5bfff; text-underline-offset: 3px }

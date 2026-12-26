@@ -141,6 +141,16 @@ el('confirm-password').addEventListener('input', event => event.target.removeAtt
 
 async function start() {
   const link = window.takeAccountLink?.();
+  if (link?.mode === 'start' && location.hostname.endsWith('.vercel.app')) {
+    // Layout-only preview. Never request, accept or submit real credentials.
+    el('change').inert = true;
+    for (const control of el('change').elements) {
+      control.disabled = true;
+      control.autocomplete = 'off';
+    }
+    show('change', 'Choose a new password', 'Preview only. These fields are disabled and no account will be changed.');
+    return;
+  }
   if (!link || location.origin !== origin) {
     return show('disabled', 'Reset your password', 'Password resets are available on the official Ghost Atlas website.');
   }

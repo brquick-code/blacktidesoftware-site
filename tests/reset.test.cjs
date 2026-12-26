@@ -234,3 +234,16 @@ for (const start of [legacy, reset]) {
     assert.equal(calls[0].data.token_hash, 'example-hash');
   });
 }
+
+test('Preview shows a read-only layout and cannot use a real reset session', async t => {
+  const { page, calls } = await setup(t);
+  const preview = 'https://test-preview.vercel.app/ghost-atlas/reset-password/';
+  await page.goto(preview);
+  await page.getByText(/Preview only/).waitFor();
+  assert.equal(await page.locator('form:visible input:disabled').count(), 2);
+  assert.ok(await page.isDisabled('#change button'));
+  await page.goto(preview + '#type=recovery&access_token=test-token', { waitUntil: 'commit' });
+  await page.getByText(/available on the official/).waitFor();
+  assert.equal(await page.locator('form:visible').count(), 0);
+  assert.equal(calls.length, 0);
+});
