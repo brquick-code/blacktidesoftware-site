@@ -4,10 +4,14 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://jvliwbyycgzkixysoydc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Delete your GA Social account · Ghost Atlas</title>
-  <link rel="stylesheet" href="styles.css"><script src="config.js" defer></script><script type="module" src="page.mjs"></script>
+  <title>Ghost Atlas Social</title>
+  <script src="/ghost-atlas/account/route.js"></script>
+  <link rel="stylesheet" href="/ghost-atlas/delete-account/styles.css"><script src="/ghost-atlas/account/config.js" defer></script>
+  <script src="/ghost-atlas/delete-account/config.js" defer></script><script type="module" src="/ghost-atlas/delete-account/page.mjs"></script>
 </head>
-<body><main>
+<body>
+<noscript>Enable JavaScript to manage your Ghost Atlas Social account.</noscript>
+<main hidden>
   <p class="brand">GHOST ATLAS &middot; HAUNTED PLACES</p>
   <h1>Delete your account</h1>
   <p class="lead">Ghost Atlas: Haunted Places is operated by Black Tides Software LLC. Request deletion of your account and associated GA Social data here, without installing the mobile app.</p>
@@ -25,7 +29,7 @@
       </ul>
       <p>Intentionally saved local drafts are not abandoned server uploads. A web request cannot erase files on an offline device; the app clears account-scoped data when it next detects deletion. Clear app data or uninstall it if you no longer use it.</p>
     </details>
-    <p class="notice" id="availability">Account deletion is available. Verify your account and explicitly confirm DELETE to request it. Password recovery alone does not delete your account.</p>
+    <p class="notice" id="availability">Account deletion is available. Verify your account and explicitly confirm DELETE to request it.</p>
   </section>
   <section aria-labelledby="delete-title"><h2 id="delete-title">Permanently delete my account</h2>
     <p>Verify ownership with your current account password and, when enabled, your authenticator. Verification alone does not request deletion: you must explicitly confirm below.</p>
@@ -36,11 +40,6 @@
       <div id="factor-choice" hidden><label for="factor">Choose your authenticator</label><select id="factor"></select><button id="factor-confirm" type="button">Use this authenticator</button></div>
       <label for="confirmation">Type DELETE to confirm this cannot be undone</label><input id="confirmation" autocomplete="off" pattern="DELETE" maxlength="6" required>
       <button id="delete-button" type="submit" disabled>Permanently delete my account</button>
-      <button id="reset-button" type="button" class="secondary" disabled>Email me a password reset link</button>
-    </form>
-    <form id="recovery-form" hidden>
-      <label for="new-password">New password (at least 8 characters)</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required>
-      <button type="submit">Save password</button>
     </form>
   </section>
   <section aria-labelledby="receipt-title"><h2 id="receipt-title">Check or resume a request</h2>
@@ -48,7 +47,7 @@
     <form id="receipt-form"><label for="receipt">Private deletion receipt</label><input id="receipt" autocomplete="off" spellcheck="false" pattern="[0-9a-f]{64}" maxlength="64" required>
     <button id="resume-button" type="submit" class="secondary" disabled>Check deletion status</button><button id="recover-button" type="button" class="secondary" disabled>Resume interrupted account deletion</button></form>
   </section>
-  <section aria-labelledby="help-title"><h2 id="help-title">Need help accessing your account?</h2><p>Use password recovery above. If you cannot recover access, contact <a href="mailto:support@blacktidessoftware.com">support@blacktidessoftware.com</a>. Never send passwords, authenticator codes or your private receipt by email. Support must verify ownership before acting; knowing an email address is not enough.</p><p>Your receipt provides on-page request confirmation and account-deletion updates. Media cleanup is tracked separately. The private receipt page provides the final completion notification once account deletion and all required media cleanup are confirmed. No email or push delivery is used. Keep your receipt to return after closing this page.</p></section>
+  <section aria-labelledby="help-title"><h2 id="help-title">Need help accessing your account?</h2><p><a href="/ghost-atlas/reset-password/">Reset your password on a separate page</a>. If you cannot recover access, contact <a href="mailto:support@blacktidessoftware.com">support@blacktidessoftware.com</a>. Never send passwords, authenticator codes or your private receipt by email. Support must verify ownership before acting; knowing an email address is not enough.</p><p>Your receipt provides on-page request confirmation and account-deletion updates. Media cleanup is tracked separately. The private receipt page provides the final completion notification once account deletion and all required media cleanup are confirmed. No email or push delivery is used. Keep your receipt to return after closing this page.</p></section>
   <p id="status" role="status" aria-live="polite"></p>
   <footer>Deleting GA Social does not cancel an App Store or Google Play subscription. Manage any subscription through the store where you purchased it.</footer>
 </main></body></html>

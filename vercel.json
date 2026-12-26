@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/ghost-atlas/delete-account/:path*",
+      "source": "/ghost-atlas/:page(delete-account|reset-password|confirm-account|account)/:path*",
       "headers": [
         {
           "key": "Cache-Control",
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "source": "/ghost-atlas/delete-account/",
+      "source": "/ghost-atlas/:page(delete-account|reset-password|confirm-account|account)/",
       "headers": [
         {
           "key": "Cache-Control",
