@@ -27,7 +27,7 @@ async function makePage(browser, onApi) {
   await page.context().route('**/*', route => {
     const req = route.request(), { origin, pathname } = new URL(req.url());
     if (['https://www.blacktidessoftware.com', 'https://test-preview.vercel.app'].includes(origin)
-        && pathname.startsWith('/ghost-atlas/')) {
+        && (pathname.startsWith('/ghost-atlas/') || pathname === '/privacy.html')) {
       let path = join(__dirname, '..', pathname);
       if (statSync(path, { throwIfNoEntry: false })?.isDirectory()) path = join(path, 'index.html');
       if (!existsSync(path)) return route.fulfill({ status: 404 });

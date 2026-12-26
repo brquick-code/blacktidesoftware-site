@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://jvliwbyycgzkixysoydc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://jvliwbyycgzkixysoydc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Ghost Atlas Social</title>
   <script src="/ghost-atlas/account/route.js"></script>
-  <link rel="stylesheet" href="/ghost-atlas/delete-account/styles.css"><script src="/ghost-atlas/account/config.js" defer></script>
+  <link rel="stylesheet" href="/ghost-atlas/delete-account/styles.css">
+  <link rel="stylesheet" href="/ghost-atlas/brand/social.css">
+  <script src="/ghost-atlas/account/config.js" defer></script>
   <script src="/ghost-atlas/delete-account/config.js" defer></script><script type="module" src="/ghost-atlas/delete-account/page.mjs"></script>
 </head>
 <body>
 <noscript>Enable JavaScript to manage your Ghost Atlas Social account.</noscript>
 <main hidden>
-  <p class="brand">GHOST ATLAS &middot; HAUNTED PLACES</p>
+  <header class="gas-masthead"><span class="gas-brand"><img src="/ghost-atlas/brand/ghost-pin.svg" width="34" height="41" alt=""><span>Ghost Atlas <span>Social</span></span></span></header>
   <h1>Delete your account</h1>
   <p class="lead">Ghost Atlas: Haunted Places is operated by Black Tides Software LLC. Request deletion of your account and associated GA Social data here, without installing the mobile app.</p>
   <section aria-labelledby="scope"><h2 id="scope">What deletion means</h2>

@@ -14,5 +14,5 @@ const confirmed = await confirm().catch(() => false);
 document.getElementById('title').textContent = confirmed ? 'Email confirmed' : 'Check your email link';
 document.getElementById('description').textContent = confirmed
   ? 'Open Ghost Atlas on your phone, select Social and sign in with your email and password.'
-  : 'We couldn’t confirm this link. Open the newest confirmation email or return to Ghost Atlas Social to try signing in.';
+  : 'We couldn’t confirm this link. Open the newest confirmation email or try signing in under Social in the Ghost Atlas app.';
 document.getElementById('help').hidden = false;

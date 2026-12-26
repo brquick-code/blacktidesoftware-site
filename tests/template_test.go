@@ -31,6 +31,11 @@ func TestRecoveryTemplate(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		hasName := strings.Contains(body.String(), "Ghost Atlas</strong> <span") && strings.Contains(body.String(), ">Social</span>")
+		hasPin := strings.Contains(body.String(), page+"brand/ghost-pin.png")
+		if hasName != (want == target) || hasPin != (want == target) {
+			t.Errorf("incorrect Social branding for %s", destination)
+		}
 		links := regexp.MustCompile(`href="([^"]*)"`).FindAllStringSubmatch(body.String(), -1)
 		if len(links) != 1 || html.UnescapeString(links[0][1]) != want || strings.Contains(body.String(), "delete-account") {
 			t.Errorf("unexpected recovery email for %s", destination)

@@ -77,7 +77,7 @@ function onSubmit(step, work) {
 
 function passwordForm() {
   session.ready = true;
-  show('change', 'Choose a new password', 'Enter your new password twice, then save it to sign in to Ghost Atlas Social.');
+  show('change', 'Choose a new password', 'Enter your new password twice, then save it.');
 }
 
 async function checkSession(token, expectedId) {
@@ -160,13 +160,13 @@ async function start() {
     return show('disabled', 'Temporarily unavailable', 'Please try again later or contact support.');
   }
   if (link.mode === 'start') {
-    show('request', 'Reset your password', 'Enter the email address you use for Ghost Atlas Social. We’ll send you a link to choose a new password.');
+    show('request', 'Reset your password', 'Enter the email address you use to sign in. We’ll send you a link to choose a new password.');
   } else if (link.mode === 'session') {
     // Older links have already been verified by Auth.
     await run('session', () => checkSession(link.credential));
   } else if (link.mode === 'verify') {
     // Do not consume the single-use link on an automated email preview.
-    show('verify', 'Reset your password', 'Continue to verify your link and choose a new password for Ghost Atlas Social.');
+    show('verify', 'Reset your password', 'Continue to verify your link and choose a new password.');
     onSubmit('verify', async () => {
       const result = await api.redeem(link.credential);
       link.credential = null;
