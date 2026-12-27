@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://jvliwbyycgzkixysoydc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Reset your password · Ghost Atlas Social</title>
+  <script src="/ghost-atlas/account/route.js"></script>
+  <link rel="stylesheet" href="/ghost-atlas/account/styles.css">
+  <link rel="stylesheet" href="/ghost-atlas/brand/social.css">
+  <script src="/ghost-atlas/account/config.js" defer></script>
+  <script type="module" src="/ghost-atlas/reset-password/page.mjs"></script>
+</head>
+<body>
+<main>
+  <header class="gas-masthead"><span class="gas-brand"><img src="/ghost-atlas/brand/ghost-pin.svg" width="34" height="41" alt=""><span>Ghost Atlas <span>Social</span></span></span></header>
+  <section aria-labelledby="title">
+    <h1 id="title" tabindex="-1">Reset your password</h1>
+    <p id="description" role="status">Checking your link…</p>
+    <noscript>Enable JavaScript to continue.</noscript>
+    <form id="request" hidden>
+      <label for="email">Email address</label>
+      <input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+      <button type="submit">Send reset link</button>
+    </form>
+    <form id="verify" hidden>
+      <button type="submit">Continue</button>
+    </form>
+    <form id="mfa" hidden>
+      <div id="choices" hidden>
+        <label for="factor">Authenticator</label>
+        <select id="factor"></select>
+      </div>
+      <label for="code">6-digit code</label>
+      <input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+      <button type="submit">Verify code</button>
+      <small>Lost your authenticator? Contact support below. Keep your codes private.</small>
+    </form>
+    <form id="change" hidden>
+      <label for="new-password">New password</label>
+      <input id="new-password" type="password" autocomplete="new-password" minlength="8" maxlength="1024" aria-describedby="requirements" required>
+      <small id="requirements">Use at least 8 characters.</small>
+      <label for="confirm-password">Confirm new password</label>
+      <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="1024" required>
+      <button type="submit">Save password</button>
+    </form>
+    <p role="alert" id="error"></p>
+    <p id="again" hidden><a href="/ghost-atlas/reset-password/">Request another link</a></p>
+  </section>
+  <footer>Need help? <a href="mailto:support@blacktidessoftware.com">Contact support</a></footer>
+</main>
+</body>
+</html>

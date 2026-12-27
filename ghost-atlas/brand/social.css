@@ -1,0 +1,23 @@
+/* The Social signature retains the approved account header's size and colors. */
+.gas-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .44643em;
+  color: #f6f2ff;
+  font: 720 1.4rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -.025em;
+  text-transform: none;
+  vertical-align: middle;
+}
+.gas-brand img {
+  flex: none;
+  width: 1.51786em;
+  height: auto;
+  aspect-ratio: 40 / 48;
+}
+.gas-brand > span > span { color: #c8b0fb; font-weight: 470 }
+.gas-masthead { display: flex; justify-content: center; margin-bottom: 25px }
+.gas-subtitle { display: block; margin-top: .45em }
+.gas-subtitle::first-letter { text-transform: uppercase }
+@media (max-width: 400px) { .gas-masthead { margin-bottom: 19px } }
+@media (max-width: 340px) { .gas-brand { font-size: 1.25rem } }

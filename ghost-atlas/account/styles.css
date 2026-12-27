@@ -1,0 +1,55 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #0c0a14;
+  color: #f6f2ff;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 36px 18px;
+  background: radial-gradient(ellipse at 50% 20%,#2c1c46 0,transparent 66%), #0c0a14;
+}
+main { width: min(100%, 460px); min-width: 0; overflow-wrap: anywhere }
+footer { display: flex; align-items: center; justify-content: center; gap: 10px }
+section {
+  border-radius: 24px;
+  padding: clamp(23px,5vw,38px);
+  border: 1px solid #453658;
+  background: #191426;
+  box-shadow: 0 24px 75px #07040d70;
+}
+h1 { font-size: clamp(1.65rem,5vw,2rem); letter-spacing: -.04em; line-height: 1.13; margin: 0; text-wrap: balance }
+h1:focus { outline: none }
+p { color: #cdc5da; margin: 14px 0 0; text-wrap: pretty }
+label, input, button, select { display: block; width: 100%; font: inherit }
+label { margin: 19px 0 7px; font-size: .94rem; font-weight: 610 }
+input, select {
+  padding: 12px; border-radius: 10px; border: 1px solid #74648d;
+  background: #100d19; color: white; min-height: 50px;
+}
+input[aria-invalid=true] { border-color: #ffacb7 }
+#code { letter-spacing: .22em; font-variant-numeric: tabular-nums }
+button, .primary {
+  display: block; margin-top: 24px; padding: 14px; cursor: pointer; font-weight: 710;
+  text-align: center; background: #c3a5ff; color: #201039; border: 0; border-radius: 11px;
+  text-decoration: none; line-height: 1.4;
+}
+button:disabled { opacity: .64; cursor: wait }
+form[inert] button { cursor: not-allowed }
+button:enabled:hover, a.primary:hover { background: #d4bfff }
+:focus-visible { outline: 3px solid #e0caff; outline-offset: 4px }
+a { color: #d5bfff; text-underline-offset: 3px }
+small { display: block; color: #b8afc9; margin-top: 6px; font-size: .875rem }
+[role=alert] { color: #ffbeca; font-size: .94rem }
+[role=alert]:empty { display: none }
+footer { margin-top: 21px; color: #bfb4d4; font-size: .91rem; flex-wrap: wrap; gap: 6px }
+@media (max-width: 400px) {
+  body { padding: 26px 14px }
+  section { padding: 22px 19px; border-radius: 19px }
+}

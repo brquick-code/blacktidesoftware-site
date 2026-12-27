@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/ghost-atlas/delete-account/:path*",
+      "source": "/ghost-atlas/:page(delete-account|reset-password|confirm-account|account)/:path*",
       "headers": [
         {
           "key": "Cache-Control",
@@ -21,12 +21,12 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://jvliwbyycgzkixysoydc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://jvliwbyycgzkixysoydc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'"
         }
       ]
     },
     {
-      "source": "/ghost-atlas/delete-account/",
+      "source": "/ghost-atlas/:page(delete-account|reset-password|confirm-account|account)/",
       "headers": [
         {
           "key": "Cache-Control",
@@ -46,7 +46,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://jvliwbyycgzkixysoydc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://jvliwbyycgzkixysoydc.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'"
         }
       ]
     }
